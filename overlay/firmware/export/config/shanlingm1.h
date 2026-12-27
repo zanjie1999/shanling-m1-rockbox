@@ -23,7 +23,7 @@
 #define HAVE_VOLUME_IN_LIST
 
 /* KeyPad configuration for plugins */
-#define CONFIG_KEYPAD SHANLING_M1_PAD
+#define CONFIG_KEYPAD FIIO_M3K_PAD
 
 #define CONFIG_BATTERY_MEASURE VOLTAGE_MEASURE
 

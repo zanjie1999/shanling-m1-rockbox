@@ -1,15 +1,7 @@
 diff --git a/firmware/export/config.h b/firmware/export/config.h
 --- a/firmware/export/config.h
 +++ b/firmware/export/config.h
-@@ -212,6 +212,7 @@
- #define HIDIZS_AP80MAX_PAD 80
- #define PSP_PAD            81
- #define IRIVER_E150_PAD    82
-+#define SHANLING_M1_PAD    83
- 
- /* CONFIG_REMOTE_KEYPAD */
- #define H100_REMOTE   1
-@@ -648,6 +649,8 @@
+@@ -648,6 +648,8 @@
  #include "config/xduoox3ii.h"
  #elif defined(XDUOO_X20)
  #include "config/xduoox20.h"
@@ -68,7 +60,7 @@ diff --git a/apps/SOURCES b/apps/SOURCES
  keymaps/keymap-xduoox3ii.c
  #elif CONFIG_KEYPAD == XDUOO_X20_PAD
  keymaps/keymap-xduoox20.c
-+#elif CONFIG_KEYPAD == SHANLING_M1_PAD
++#elif defined(SHANLING_M1)
 +keymaps/keymap-shanlingm1.c
  #elif CONFIG_KEYPAD == FIIO_M3K_PAD
  keymaps/keymap-fiiom3k.c

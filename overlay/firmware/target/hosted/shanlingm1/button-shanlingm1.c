@@ -24,6 +24,8 @@
  *   sa-ring-keys (event0): KEY_RIGHT(106) = wheel up, KEY_LEFT(105) = wheel down
  *   gpio-keys    (event1): 158 KEY_BACK, 165 KEY_PREVIOUSSONG, 163 KEY_NEXTSONG,
  *                          164 KEY_PLAYPAUSE, 116 KEY_POWER
+ *
+ * Prev/Next keys act as Up/Down, the scroll wheel acts as Left/Right.
  */
 int button_map(int keycode)
 {
