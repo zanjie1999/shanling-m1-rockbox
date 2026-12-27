@@ -13,6 +13,9 @@
 /* sqrt(360^2 + 400^2) / 2.35 = 228 */
 #define LCD_DPI 228
 
+/* bigger default UI font (default 16-Adobe-Helvetica looks tiny on 360x400) */
+#define DEFAULT_FONTNAME "18-Terminus"
+
 /* define this if you have access to the quickscreen */
 #define HAVE_QUICKSCREEN
 
@@ -20,7 +23,7 @@
 #define HAVE_VOLUME_IN_LIST
 
 /* KeyPad configuration for plugins */
-#define CONFIG_KEYPAD XDUOO_X3II_PAD
+#define CONFIG_KEYPAD SHANLING_M1_PAD
 
 #define CONFIG_BATTERY_MEASURE VOLTAGE_MEASURE
 

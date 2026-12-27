@@ -1,0 +1,312 @@
+diff --git a/apps/plugins/battery_bench.c b/apps/plugins/battery_bench.c
+--- a/apps/plugins/battery_bench.c
++++ b/apps/plugins/battery_bench.c
+@@ -100,7 +100,7 @@
+        CONFIG_KEYPAD == XDUOO_X3II_PAD || \
+        CONFIG_KEYPAD == XDUOO_X20_PAD || \
+        CONFIG_KEYPAD == FIIO_M3K_PAD || \
+-       CONFIG_KEYPAD == EROSQ_PAD)
++       CONFIG_KEYPAD == EROSQ_PAD || CONFIG_KEYPAD == SHANLING_M1_PAD)
+ 
+ #define BATTERY_ON  BUTTON_PLAY
+ #define BATTERY_OFF BUTTON_POWER
+diff --git a/apps/plugins/blackjack.c b/apps/plugins/blackjack.c
+--- a/apps/plugins/blackjack.c
++++ b/apps/plugins/blackjack.c
+@@ -524,7 +524,7 @@
+ #define BJACK_QUIT_NAME     "Power"
+ #define BJACK_DOUBLE_NAME   "Vol+ + Down"
+ 
+-#elif CONFIG_KEYPAD == XDUOO_X3_PAD || CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD
++#elif CONFIG_KEYPAD == XDUOO_X3_PAD || CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD || CONFIG_KEYPAD == SHANLING_M1_PAD
+ #define BJACK_SELECT_NAME   "PLAY"
+ #define BJACK_STAY_NAME     "NEXT"
+ #define BJACK_QUIT_NAME     "POWER"
+diff --git a/apps/plugins/brickmania.c b/apps/plugins/brickmania.c
+--- a/apps/plugins/brickmania.c
++++ b/apps/plugins/brickmania.c
+@@ -315,7 +315,7 @@
+ #define UP        BUTTON_UP
+ #define DOWN      BUTTON_DOWN
+ 
+-#elif CONFIG_KEYPAD == XDUOO_X3_PAD || CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD
++#elif CONFIG_KEYPAD == XDUOO_X3_PAD || CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD || CONFIG_KEYPAD == SHANLING_M1_PAD
+ #define QUIT      BUTTON_POWER
+ #define LEFT      BUTTON_PREV
+ #define RIGHT     BUTTON_NEXT
+diff --git a/apps/plugins/calculator.c b/apps/plugins/calculator.c
+--- a/apps/plugins/calculator.c
++++ b/apps/plugins/calculator.c
+@@ -479,7 +479,7 @@
+ #define CALCULATOR_CALC    BUTTON_VOLUP
+ #define CALCULATOR_CLEAR   (BUTTON_SELECT|BUTTON_REPEAT)
+ 
+-#elif CONFIG_KEYPAD == XDUOO_X3_PAD || CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD
++#elif CONFIG_KEYPAD == XDUOO_X3_PAD || CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD || CONFIG_KEYPAD == SHANLING_M1_PAD
+ #define CALCULATOR_LEFT      BUTTON_PREV
+ #define CALCULATOR_RIGHT     BUTTON_NEXT
+ #define CALCULATOR_UP        BUTTON_HOME
+diff --git a/apps/plugins/chessclock.c b/apps/plugins/chessclock.c
+--- a/apps/plugins/chessclock.c
++++ b/apps/plugins/chessclock.c
+@@ -354,7 +354,7 @@
+ #define CHC_SETTINGS_CANCEL BUTTON_RIGHT
+ #define CHC_SETTINGS_OK     (BUTTON_SELECT|BUTTON_REPEAT)
+ 
+-#elif (CONFIG_KEYPAD == XDUOO_X3_PAD) || (CONFIG_KEYPAD == XDUOO_X3II_PAD) || (CONFIG_KEYPAD == XDUOO_X20_PAD)
++#elif (CONFIG_KEYPAD == XDUOO_X3_PAD) || (CONFIG_KEYPAD == XDUOO_X3II_PAD) || (CONFIG_KEYPAD == XDUOO_X20_PAD || CONFIG_KEYPAD == SHANLING_M1_PAD)
+ #define CHC_QUIT            BUTTON_POWER
+ #define CHC_STARTSTOP       BUTTON_PLAY
+ #define CHC_RESET           BUTTON_OPTION
+diff --git a/apps/plugins/chip8.c b/apps/plugins/chip8.c
+--- a/apps/plugins/chip8.c
++++ b/apps/plugins/chip8.c
+@@ -1250,7 +1250,7 @@
+ #define CHIP8_KEY6    BUTTON_RIGHT
+ #define CHIP8_KEY8    BUTTON_LEFT
+ 
+-#elif CONFIG_KEYPAD == XDUOO_X3_PAD || CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD
++#elif CONFIG_KEYPAD == XDUOO_X3_PAD || CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD || CONFIG_KEYPAD == SHANLING_M1_PAD
+ #define CHIP8_OFF  BUTTON_POWER
+ #define CHIP8_KEY2 BUTTON_HOME
+ #define CHIP8_KEY4 BUTTON_PREV
+diff --git a/apps/plugins/chopper.c b/apps/plugins/chopper.c
+--- a/apps/plugins/chopper.c
++++ b/apps/plugins/chopper.c
+@@ -191,7 +191,7 @@
+ #define ACTION     BUTTON_SELECT
+ #define ACTIONTEXT "Select"
+ 
+-#elif CONFIG_KEYPAD == XDUOO_X3_PAD || CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD || CONFIG_KEYPAD == FIIO_M3K_PAD || CONFIG_KEYPAD == IHIFI_770_PAD || CONFIG_KEYPAD == IHIFI_800_PAD || CONFIG_KEYPAD == EROSQ_PAD
++#elif CONFIG_KEYPAD == XDUOO_X3_PAD || CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD || CONFIG_KEYPAD == FIIO_M3K_PAD || CONFIG_KEYPAD == IHIFI_770_PAD || CONFIG_KEYPAD == IHIFI_800_PAD || CONFIG_KEYPAD == EROSQ_PAD || CONFIG_KEYPAD == SHANLING_M1_PAD
+ #define QUIT       BUTTON_POWER
+ #define ACTION     BUTTON_PLAY
+ #define ACTIONTEXT "PLAY"
+diff --git a/apps/plugins/cube.c b/apps/plugins/cube.c
+--- a/apps/plugins/cube.c
++++ b/apps/plugins/cube.c
+@@ -352,7 +352,7 @@
+ #define CUBE_HIGHSPEED     (BUTTON_SELECT | BUTTON_REPEAT)
+ #define CUBE_PAUSE         (BUTTON_LEFT | BUTTON_REPEAT)
+ 
+-#elif (CONFIG_KEYPAD == XDUOO_X3_PAD) || (CONFIG_KEYPAD == XDUOO_X3II_PAD) || (CONFIG_KEYPAD == XDUOO_X20_PAD)
++#elif (CONFIG_KEYPAD == XDUOO_X3_PAD) || (CONFIG_KEYPAD == XDUOO_X3II_PAD) || (CONFIG_KEYPAD == XDUOO_X20_PAD || CONFIG_KEYPAD == SHANLING_M1_PAD)
+ #define CUBE_QUIT          BUTTON_POWER
+ #define CUBE_NEXT          BUTTON_NEXT
+ #define CUBE_PREV          BUTTON_PREV
+diff --git a/apps/plugins/flipit.c b/apps/plugins/flipit.c
+--- a/apps/plugins/flipit.c
++++ b/apps/plugins/flipit.c
+@@ -433,7 +433,7 @@
+ #define FLIPIT_STEP_BY_STEP (BUTTON_LEFT|BUTTON_VOLUP)
+ #define FLIPIT_TOGGLE       BUTTON_SELECT
+ 
+-#elif CONFIG_KEYPAD == XDUOO_X3_PAD || CONFIG_KEYPAD == XDUOO_X3II_PAD ||  CONFIG_KEYPAD == XDUOO_X20_PAD
++#elif CONFIG_KEYPAD == XDUOO_X3_PAD || CONFIG_KEYPAD == XDUOO_X3II_PAD ||  CONFIG_KEYPAD == XDUOO_X20_PAD || CONFIG_KEYPAD == SHANLING_M1_PAD
+ 
+ #define FLIPIT_LEFT         BUTTON_PREV
+ #define FLIPIT_RIGHT        BUTTON_NEXT
+diff --git a/apps/plugins/jewels.c b/apps/plugins/jewels.c
+--- a/apps/plugins/jewels.c
++++ b/apps/plugins/jewels.c
+@@ -326,7 +326,7 @@
+ #define JEWELS_CANCEL BUTTON_POWER
+ #define HK_CANCEL "Power"
+ 
+-#elif CONFIG_KEYPAD == XDUOO_X3_PAD || CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD
++#elif CONFIG_KEYPAD == XDUOO_X3_PAD || CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD || CONFIG_KEYPAD == SHANLING_M1_PAD
+ #define JEWELS_UP     BUTTON_HOME
+ #define JEWELS_DOWN   BUTTON_OPTION
+ #define JEWELS_LEFT   BUTTON_PREV
+diff --git a/apps/plugins/minesweeper.c b/apps/plugins/minesweeper.c
+--- a/apps/plugins/minesweeper.c
++++ b/apps/plugins/minesweeper.c
+@@ -379,7 +379,7 @@
+ #   define MINESWP_DISCOVER2  BUTTON_VOL_UP
+ #   define MINESWP_INFO       (BUTTON_PLAY | BUTTON_OPTION)
+ 
+-#elif (CONFIG_KEYPAD == XDUOO_X3II_PAD) || (CONFIG_KEYPAD == XDUOO_X20_PAD)
++#elif (CONFIG_KEYPAD == XDUOO_X3II_PAD) || (CONFIG_KEYPAD == XDUOO_X20_PAD || CONFIG_KEYPAD == SHANLING_M1_PAD)
+ #   define MINESWP_LEFT       BUTTON_PREV
+ #   define MINESWP_RIGHT      BUTTON_NEXT
+ #   define MINESWP_UP         BUTTON_HOME
+diff --git a/apps/plugins/mp3_encoder.c b/apps/plugins/mp3_encoder.c
+--- a/apps/plugins/mp3_encoder.c
++++ b/apps/plugins/mp3_encoder.c
+@@ -2554,7 +2554,7 @@
+ #define MP3ENC_DONE    BUTTON_POWER
+ #define MP3ENC_SELECT  BUTTON_SELECT
+ 
+-#elif CONFIG_KEYPAD == XDUOO_X3_PAD || CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD
++#elif CONFIG_KEYPAD == XDUOO_X3_PAD || CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD || CONFIG_KEYPAD == SHANLING_M1_PAD
+ #define MP3ENC_PREV    BUTTON_HOME
+ #define MP3ENC_NEXT    BUTTON_OPTION
+ #define MP3ENC_DONE    BUTTON_POWER
+diff --git a/apps/plugins/oscilloscope.c b/apps/plugins/oscilloscope.c
+--- a/apps/plugins/oscilloscope.c
++++ b/apps/plugins/oscilloscope.c
+@@ -488,7 +488,7 @@
+ #define OSCILLOSCOPE_VOL_DOWN        BUTTON_VOL_DOWN
+ #define NEED_LASTBUTTON
+ 
+-#elif (CONFIG_KEYPAD == XDUOO_X3II_PAD) || (CONFIG_KEYPAD == XDUOO_X20_PAD)
++#elif (CONFIG_KEYPAD == XDUOO_X3II_PAD) || (CONFIG_KEYPAD == XDUOO_X20_PAD || CONFIG_KEYPAD == SHANLING_M1_PAD)
+ #define OSCILLOSCOPE_QUIT            BUTTON_POWER
+ #define OSCILLOSCOPE_DRAWMODE_PRE    BUTTON_PLAY
+ #define OSCILLOSCOPE_DRAWMODE        (BUTTON_PLAY | BUTTON_REL)
+diff --git a/apps/plugins/pong.c b/apps/plugins/pong.c
+--- a/apps/plugins/pong.c
++++ b/apps/plugins/pong.c
+@@ -284,7 +284,7 @@
+ #define PONG_RIGHT_UP    BUTTON_HOME
+ #define PONG_RIGHT_DOWN  BUTTON_NEXT
+ 
+-#elif CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD
++#elif CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD || CONFIG_KEYPAD == SHANLING_M1_PAD
+ #define PONG_QUIT        BUTTON_POWER
+ #define PONG_PAUSE       BUTTON_PLAY
+ #define PONG_LEFT_UP     BUTTON_PREV
+diff --git a/apps/plugins/rockblox.c b/apps/plugins/rockblox.c
+--- a/apps/plugins/rockblox.c
++++ b/apps/plugins/rockblox.c
+@@ -409,7 +409,7 @@
+ #define ROCKBLOX_ROTATE_CCW    BUTTON_VOLDOWN
+ #define ROCKBLOX_DOWN          BUTTON_DOWN
+ 
+-#elif (CONFIG_KEYPAD == XDUOO_X3_PAD) || (CONFIG_KEYPAD == XDUOO_X3II_PAD) || (CONFIG_KEYPAD == XDUOO_X20_PAD)
++#elif (CONFIG_KEYPAD == XDUOO_X3_PAD) || (CONFIG_KEYPAD == XDUOO_X3II_PAD) || (CONFIG_KEYPAD == XDUOO_X20_PAD || CONFIG_KEYPAD == SHANLING_M1_PAD)
+ 
+ #define ROCKBLOX_OFF           BUTTON_POWER
+ #define ROCKBLOX_ROTATE_CCW    BUTTON_HOME
+diff --git a/apps/plugins/sliding_puzzle.c b/apps/plugins/sliding_puzzle.c
+--- a/apps/plugins/sliding_puzzle.c
++++ b/apps/plugins/sliding_puzzle.c
+@@ -320,7 +320,7 @@
+ #define PUZZLE_SHUFFLE (BUTTON_HOME | BUTTON_PWRALT)
+ #define PUZZLE_PICTURE BUTTON_PLAY
+ 
+-#elif (CONFIG_KEYPAD == XDUOO_X3II_PAD) || (CONFIG_KEYPAD == XDUOO_X20_PAD)
++#elif (CONFIG_KEYPAD == XDUOO_X3II_PAD) || (CONFIG_KEYPAD == XDUOO_X20_PAD || CONFIG_KEYPAD == SHANLING_M1_PAD)
+ #define PUZZLE_QUIT    BUTTON_POWER
+ #define PUZZLE_LEFT    BUTTON_PREV
+ #define PUZZLE_RIGHT   BUTTON_NEXT
+diff --git a/apps/plugins/snake.c b/apps/plugins/snake.c
+--- a/apps/plugins/snake.c
++++ b/apps/plugins/snake.c
+@@ -272,7 +272,7 @@
+ #define SNAKE_DOWN      BUTTON_OPTION
+ #define SNAKE_PLAYPAUSE BUTTON_PLAY
+ 
+-#elif CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD
++#elif CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD || CONFIG_KEYPAD == SHANLING_M1_PAD
+ #define SNAKE_QUIT      BUTTON_POWER
+ #define SNAKE_LEFT      BUTTON_PREV
+ #define SNAKE_RIGHT     BUTTON_NEXT
+diff --git a/apps/plugins/snake2.c b/apps/plugins/snake2.c
+--- a/apps/plugins/snake2.c
++++ b/apps/plugins/snake2.c
+@@ -412,7 +412,7 @@
+ #define SNAKE2_PLAYPAUSE    BUTTON_PLAY
+ #define SNAKE2_PLAYPAUSE_TEXT    "PLAY"
+ 
+-#elif (CONFIG_KEYPAD == XDUOO_X3II_PAD) || (CONFIG_KEYPAD == XDUOO_X20_PAD)
++#elif (CONFIG_KEYPAD == XDUOO_X3II_PAD) || (CONFIG_KEYPAD == XDUOO_X20_PAD || CONFIG_KEYPAD == SHANLING_M1_PAD)
+ #define SNAKE2_LEFT         BUTTON_PREV
+ #define SNAKE2_RIGHT        BUTTON_NEXT
+ #define SNAKE2_UP           BUTTON_HOME
+diff --git a/apps/plugins/sokoban.c b/apps/plugins/sokoban.c
+--- a/apps/plugins/sokoban.c
++++ b/apps/plugins/sokoban.c
+@@ -616,7 +616,7 @@
+ #define BUTTON_SAVE BUTTON_PLAY
+ #define BUTTON_SAVE_NAME "PLAY"
+ 
+-#elif CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD
++#elif CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD || CONFIG_KEYPAD == SHANLING_M1_PAD
+ #define SOKOBAN_LEFT BUTTON_PREV
+ #define SOKOBAN_RIGHT BUTTON_NEXT
+ #define SOKOBAN_UP BUTTON_HOME
+diff --git a/apps/plugins/solitaire.c b/apps/plugins/solitaire.c
+--- a/apps/plugins/solitaire.c
++++ b/apps/plugins/solitaire.c
+@@ -645,7 +645,7 @@
+ #   define HK_CUR2STACK      "DBL PLAY"
+ #   define HK_REM2STACK      "NEXT"
+ 
+-#elif CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD
++#elif CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD || CONFIG_KEYPAD == SHANLING_M1_PAD
+ #   define SOL_QUIT          BUTTON_POWER
+ #   define SOL_UP            BUTTON_HOME
+ #   define SOL_DOWN          BUTTON_OPTION
+diff --git a/apps/plugins/spacerocks.c b/apps/plugins/spacerocks.c
+--- a/apps/plugins/spacerocks.c
++++ b/apps/plugins/spacerocks.c
+@@ -326,7 +326,7 @@
+ #define AST_RIGHT       BUTTON_RIGHT
+ #define AST_FIRE        BUTTON_SELECT
+ 
+-#elif (CONFIG_KEYPAD == XDUOO_X3_PAD) || (CONFIG_KEYPAD == XDUOO_X3II_PAD) ||  (CONFIG_KEYPAD == XDUOO_X20_PAD)
++#elif (CONFIG_KEYPAD == XDUOO_X3_PAD) || (CONFIG_KEYPAD == XDUOO_X3II_PAD) ||  (CONFIG_KEYPAD == XDUOO_X20_PAD || CONFIG_KEYPAD == SHANLING_M1_PAD)
+ #define AST_PAUSE       BUTTON_VOL_UP
+ #define AST_QUIT        BUTTON_POWER
+ #define AST_THRUST      BUTTON_HOME
+diff --git a/apps/plugins/star.c b/apps/plugins/star.c
+--- a/apps/plugins/star.c
++++ b/apps/plugins/star.c
+@@ -603,7 +603,7 @@
+ #define STAR_LEVEL_DOWN_NAME "PLAY + PREV"
+ #define STAR_LEVEL_REPEAT_NAME "PLAY + OPTION"
+ 
+-#elif CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD
++#elif CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD || CONFIG_KEYPAD == SHANLING_M1_PAD
+ #define STAR_QUIT           BUTTON_POWER
+ #define STAR_LEFT           BUTTON_PREV
+ #define STAR_RIGHT          BUTTON_NEXT
+diff --git a/apps/plugins/stopwatch.c b/apps/plugins/stopwatch.c
+--- a/apps/plugins/stopwatch.c
++++ b/apps/plugins/stopwatch.c
+@@ -257,7 +257,7 @@
+ #define STOPWATCH_SCROLL_UP      BUTTON_UP
+ #define STOPWATCH_SCROLL_DOWN    BUTTON_DOWN
+ 
+-#elif CONFIG_KEYPAD == XDUOO_X3_PAD || CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD
++#elif CONFIG_KEYPAD == XDUOO_X3_PAD || CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD || CONFIG_KEYPAD == SHANLING_M1_PAD
+ #define STOPWATCH_QUIT           BUTTON_POWER
+ #define STOPWATCH_START_STOP     BUTTON_NEXT
+ #define STOPWATCH_RESET_TIMER    BUTTON_PREV
+diff --git a/apps/plugins/vu_meter.c b/apps/plugins/vu_meter.c
+--- a/apps/plugins/vu_meter.c
++++ b/apps/plugins/vu_meter.c
+@@ -399,7 +399,7 @@
+ #define LABEL_MENU      "PLAY"
+ #define LABEL_VOLUME    "VOL UP/DN"
+ 
+-#elif (CONFIG_KEYPAD == XDUOO_X3II_PAD) || (CONFIG_KEYPAD == XDUOO_X20_PAD)
++#elif (CONFIG_KEYPAD == XDUOO_X3II_PAD) || (CONFIG_KEYPAD == XDUOO_X20_PAD || CONFIG_KEYPAD == SHANLING_M1_PAD)
+ #define VUMETER_QUIT    BUTTON_POWER
+ #define VUMETER_HELP    BUTTON_HOME
+ #define VUMETER_MENU    BUTTON_PLAY
+diff --git a/apps/plugins/wormlet.c b/apps/plugins/wormlet.c
+--- a/apps/plugins/wormlet.c
++++ b/apps/plugins/wormlet.c
+@@ -361,7 +361,7 @@
+ #define BTN_QUIT          BUTTON_POWER
+ #define BTN_STOPRESET     (BUTTON_HOME | BUTTON_PWRALT)
+ 
+-#elif CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD
++#elif CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD || CONFIG_KEYPAD == SHANLING_M1_PAD
+ #define BTN_DIR_UP        BUTTON_HOME
+ #define BTN_DIR_DOWN      BUTTON_OPTION
+ #define BTN_DIR_LEFT      BUTTON_PREV
+diff --git a/apps/plugins/xobox.c b/apps/plugins/xobox.c
+--- a/apps/plugins/xobox.c
++++ b/apps/plugins/xobox.c
+@@ -305,7 +305,7 @@
+ #define DOWN     BUTTON_DOWN
+ #define PAUSE    BUTTON_SELECT
+ 
+-#elif CONFIG_KEYPAD == XDUOO_X3_PAD || CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD
++#elif CONFIG_KEYPAD == XDUOO_X3_PAD || CONFIG_KEYPAD == XDUOO_X3II_PAD || CONFIG_KEYPAD == XDUOO_X20_PAD || CONFIG_KEYPAD == SHANLING_M1_PAD
+ 
+ #define QUIT     BUTTON_POWER
+ #define LEFT     BUTTON_PREV

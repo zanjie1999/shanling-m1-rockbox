@@ -18,23 +18,27 @@
 #ifndef _BUTTON_TARGET_H_
 #define _BUTTON_TARGET_H_
 
-/* Main unit's buttons */
+/* Physical buttons / wheel of the Shanling M1 */
 #define BUTTON_POWER      0x00000001
-#define BUTTON_HOME       0x00000002
-#define BUTTON_OPTION     0x00000004
-#define BUTTON_PREV       0x00000008
-#define BUTTON_NEXT       0x00000010
-#define BUTTON_PLAY       0x00000020
-#define BUTTON_VOL_UP     0x00000040
-#define BUTTON_VOL_DOWN   0x00000080
+#define BUTTON_UP         0x00000002   /* Prev-track key (上一曲) */
+#define BUTTON_DOWN       0x00000004   /* Next-track key (下一曲) */
+#define BUTTON_LEFT       0x00000008   /* scroll wheel up */
+#define BUTTON_RIGHT      0x00000010   /* scroll wheel down */
+#define BUTTON_SELECT     0x00000020   /* scroll wheel press */
+#define BUTTON_BACK       0x00000040   /* Back key */
+#define BUTTON_OPTION     0x00000080   /* unused */
 
-#define BUTTON_LEFT       BUTTON_PREV
-#define BUTTON_RIGHT      BUTTON_NEXT
+/* Aliases for generic code and plugin keymaps */
+#define BUTTON_PLAY       BUTTON_SELECT
+#define BUTTON_HOME       BUTTON_BACK
+#define BUTTON_PREV       BUTTON_UP
+#define BUTTON_NEXT       BUTTON_DOWN
+#define BUTTON_VOL_UP     BUTTON_LEFT
+#define BUTTON_VOL_DOWN   BUTTON_RIGHT
 
-#define BUTTON_MAIN  (BUTTON_POWER | BUTTON_HOME | BUTTON_OPTION | BUTTON_PREV | \
-                      BUTTON_NEXT | BUTTON_PLAY | BUTTON_VOL_UP | BUTTON_VOL_DOWN)
+#define BUTTON_MAIN (BUTTON_POWER | BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | \
+                     BUTTON_RIGHT | BUTTON_SELECT | BUTTON_BACK | BUTTON_OPTION)
 
-/* Software power-off */
 #define POWEROFF_BUTTON BUTTON_POWER
 #define POWEROFF_COUNT  25
 

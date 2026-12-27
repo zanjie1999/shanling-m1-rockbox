@@ -1,0 +1,85 @@
+diff --git a/firmware/target/hosted/lcd-linuxfb.c b/firmware/target/hosted/lcd-linuxfb.c
+--- a/firmware/target/hosted/lcd-linuxfb.c
++++ b/firmware/target/hosted/lcd-linuxfb.c
+@@ -34,6 +34,33 @@
+ #include "sysfs.h"
+ #include "panic.h"
+ 
++#ifdef SHANLING_M1
++/* The M1 panel is mounted 180 degrees rotated relative to the framebuffer
++ * layout: rotate 180 degrees (flip both rows and columns) when copying the
++ * Rockbox framebuffer to fb0. */
++static void fb_copy_rect_flipped(int x, int y, int width, int height)
++{
++    int row, col;
++    const fb_data *src;
++
++    if (x < 0) { width += x; x = 0; }
++    if (y < 0) { height += y; y = 0; }
++    if (x + width > LCD_WIDTH) width = LCD_WIDTH - x;
++    if (y + height > LCD_HEIGHT) height = LCD_HEIGHT - y;
++    if (width <= 0 || height <= 0)
++        return;
++
++    src = FBADDR(x, y);
++    for (row = 0; row < height; row++)
++    {
++        const fb_data *srow = src + row * LCD_WIDTH;
++        fb_data *drow = framebuffer + (LCD_HEIGHT - 1 - (y + row)) * LCD_WIDTH;
++        for (col = 0; col < width; col++)
++            drow[LCD_WIDTH - 1 - (x + col)] = srow[col];
++    }
++}
++#endif
++
+ //#define FB_DOUBLEBUF
+ 
+ static int fd = -1;
+@@ -193,6 +220,9 @@
+     if (lcd_active())
+ #endif
+     {
++#ifdef SHANLING_M1
++        fb_copy_rect_flipped(0, 0, LCD_WIDTH, LCD_HEIGHT);
++#else
+         /* Copy the Rockbox framebuffer to the second framebuffer */
+ #ifdef FB_STRIDE_MISMATCH
+         /* Strides differ - not one contiguous run */
+@@ -203,6 +233,7 @@
+         lcd_copy_buffer_rect(dst, FBADDR(0,0),
+                              LCD_WIDTH*LCD_HEIGHT, 1);
+ #endif
++#endif
+         redraw();
+     }
+ }
+@@ -215,6 +246,9 @@
+     if (lcd_active())
+ #endif
+     {
++#ifdef SHANLING_M1
++        fb_copy_rect_flipped(x, y, width, height);
++#else
+ #ifdef FB_STRIDE_MISMATCH
+         /* Strides differ - do line-by-line */
+         fb_copy_rect(LCD_FRAMEBUF_ADDR(x, y), FBADDR(x, y), width, height);
+@@ -234,6 +268,7 @@
+             lcd_copy_buffer_rect(dst, src, LCD_WIDTH*height, 1);
+         }
+ #endif
++#endif
+         redraw();
+     }
+ }
+diff --git a/firmware/target/hosted/usb-hiby.c b/firmware/target/hosted/usb-hiby.c
+--- a/firmware/target/hosted/usb-hiby.c
++++ b/firmware/target/hosted/usb-hiby.c
+@@ -73,7 +73,7 @@
+         for (int j=0; j<2; j++)
+         {
+             int rval = mount(dev[i], PIVOT_ROOT, fs[j], 0, NULL);
+-            if (rval == 0 || errno == -EBUSY)
++            if (rval == 0 || errno == EBUSY)
+             {
+                 logf("mount good! %d/%d %d %d", i, j, rval, errno);
+ #ifdef HAVE_MULTIDRIVE

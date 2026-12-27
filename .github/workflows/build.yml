@@ -18,11 +18,11 @@ jobs:
           path: rockbox
           fetch-depth: 1
 
-      - name: Apply Shanling M1 target overlay and patch
+      - name: Apply Shanling M1 target overlay and patches
         run: |
           cp -r overlay/. rockbox/
           cd rockbox
-          git apply ../patches/0001-add-shanlingm1-target.patch
+          for p in ../patches/*.patch; do git apply "$p" || exit 1; done
 
       - name: Skip bluetooth dependencies in rockboxdev.sh
         run: |
@@ -75,7 +75,7 @@ jobs:
       - name: Package Rockbox zip
         run: |
           export PATH="$HOME/tc/bin:$PATH"
-          make -C build zip
+          make -C build fullzip
 
       - name: List output
         run: |
