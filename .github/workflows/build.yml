@@ -72,6 +72,11 @@ jobs:
           export PATH="$HOME/tc/bin:$PATH"
           make -C build -j"$(nproc)"
 
+      - name: Package Rockbox zip
+        run: |
+          export PATH="$HOME/tc/bin:$PATH"
+          make -C build zip
+
       - name: List output
         run: |
           ls -la build | head -60
