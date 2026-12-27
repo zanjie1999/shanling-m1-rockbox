@@ -34,5 +34,5 @@ echo 3 > /proc/sys/vm/drop_caches 2>/dev/null
 
 # 3) launch Rockbox (nohup so it survives the adb shell going away)
 cd /mnt/sd_0 || exit 1
-nohup ./rockbox.m1 > /mnt/sd_0/zyyme/rockbox.log 2>&1 &
+nohup ./zyyme/rockbox.m1 > /mnt/sd_0/zyyme/rockbox.log 2>&1 &
 echo "rockbox started (pid $!)"
