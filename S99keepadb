@@ -1,0 +1,22 @@
+#!/bin/sh
+# Keep ADB enabled in USB (mass_storage) mode; leave DAC (uac_sa) mode alone.
+
+(
+while [ 1 ]; do
+    cur=$(cat /sys/class/android_usb/android0/functions 2>/dev/null)
+    case "$cur" in
+        mass_storage)
+            echo 0 > /sys/class/android_usb/android0/enable
+            echo 18d1 > /sys/class/android_usb/android0/idVendor
+            echo d002 > /sys/class/android_usb/android0/idProduct
+            echo mass_storage,adb > /sys/class/android_usb/android0/functions
+            echo 1 > /sys/class/android_usb/android0/enable
+            ;;
+    esac
+    if [ "$cur" != "uac_sa" ] && ! pidof adbd >/dev/null 2>&1; then
+        /sbin/adbd &
+    fi
+    sleep 2
+done
+) &
+exit 0

@@ -1,0 +1,81 @@
+diff --git a/firmware/export/config.h b/firmware/export/config.h
+--- a/firmware/export/config.h
++++ b/firmware/export/config.h
+@@ -212,6 +212,7 @@
+ #define HIDIZS_AP80MAX_PAD 80
+ #define PSP_PAD            81
+ #define IRIVER_E150_PAD    82
++#define SHANLING_M1_PAD    83
+ 
+ /* CONFIG_REMOTE_KEYPAD */
+ #define H100_REMOTE   1
+@@ -648,6 +649,8 @@
+ #include "config/xduoox3ii.h"
+ #elif defined(XDUOO_X20)
+ #include "config/xduoox20.h"
++#elif defined(SHANLING_M1)
++#include "config/shanlingm1.h"
+ #elif defined(FIIO_M3K)
+ #include "config/fiiom3k.h"
+ #elif defined(RBVP_MIPS)
+diff --git a/firmware/SOURCES b/firmware/SOURCES
+--- a/firmware/SOURCES
++++ b/firmware/SOURCES
+@@ -227,6 +227,12 @@
+ #if !defined(BOOTLOADER)
+ target/hosted/xduoo/xduoolinux_codec.c
+ #endif
++#endif
++
++#if defined(SHANLING_M1) && !defined(SIMULATOR)
++target/hosted/shanlingm1/button-shanlingm1.c
++target/hosted/shanlingm1/debug-shanlingm1.c
++target/hosted/shanlingm1/powermgmt-shanlingm1.c
+ #endif
+ 
+ #if defined(HIBY_LINUX) && !defined(SIMULATOR)
+diff --git a/apps/SOURCES b/apps/SOURCES
+--- a/apps/SOURCES
++++ b/apps/SOURCES
+@@ -293,6 +293,8 @@
+ keymaps/keymap-xduoox3ii.c
+ #elif CONFIG_KEYPAD == XDUOO_X20_PAD
+ keymaps/keymap-xduoox20.c
++#elif CONFIG_KEYPAD == SHANLING_M1_PAD
++keymaps/keymap-shanlingm1.c
+ #elif CONFIG_KEYPAD == FIIO_M3K_PAD
+ keymaps/keymap-fiiom3k.c
+ #elif CONFIG_KEYPAD == EROSQ_PAD
+diff --git a/tools/configure b/tools/configure
+--- a/tools/configure
++++ b/tools/configure
+@@ -3995,6 +3995,29 @@
+     sysfontbl="16-Terminus"
+     ;;
+ 
++   244|shanlingm1)
++    target_id=134
++    application=yes
++    app_type="hibyos"
++    modelname="shanlingm1"
++    target="SHANLING_M1"
++    memory=8
++    mipsellinuxcc
++    tool="cp "
++    boottool="cp "
++    bmp2rb_mono="$rootdir/tools/bmp2rb -f 0"
++    bmp2rb_native="$rootdir/tools/bmp2rb -f 10"
++    output="rockbox.m1"
++    bootoutput="bootloader.m1"
++    appextra=""
++    plugins="yes"
++    # architecture, manufacturer and model for the target-tree build
++    t_cpu="hosted"
++    t_manufacturer="shanlingm1"
++    t_model="shanlingm1"
++    sysfontbl="16-Terminus"
++    ;;
++
+    245|aigoerosq|erosq)
+     target_id=113
+     application=yes

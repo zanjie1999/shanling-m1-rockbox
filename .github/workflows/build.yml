@@ -1,0 +1,69 @@
+name: Build Rockbox hosted for Shanling M1
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout this repo
+        uses: actions/checkout@v4
+
+      - name: Checkout Rockbox
+        uses: actions/checkout@v4
+        with:
+          repository: Rockbox/rockbox
+          path: rockbox
+          fetch-depth: 1
+
+      - name: Apply Shanling M1 target overlay and patch
+        run: |
+          cp -r overlay/. rockbox/
+          cd rockbox
+          git apply ../patches/0001-add-shanlingm1-target.patch
+
+      - name: Cache cross toolchain
+        id: cache-tc
+        uses: actions/cache@v4
+        with:
+          path: ~/tc
+          key: mipsel-rockbox-linux-gnu-v1
+
+      - name: Build cross toolchain (mipsel-rockbox-linux-gnu)
+        if: steps.cache-tc.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential texinfo bison flex gawk patch \
+            libgmp-dev libmpfr-dev libmpc-dev libisl-dev libtool-bin
+          cd rockbox/tools
+          RBDEV_PREFIX="$HOME/tc" RBDEV_TARGET=y ./rockboxdev.sh
+          ls -l "$HOME/tc/bin"
+
+      - name: Configure
+        run: |
+          export PATH="$HOME/tc/bin:$PATH"
+          mkdir build
+          cd build
+          printf '\n\n\n\n\n\n' | ../rockbox/tools/configure --target=shanlingm1 --ram=8 --type=a
+
+      - name: Build
+        run: |
+          export PATH="$HOME/tc/bin:$PATH"
+          make -C build -j"$(nproc)"
+
+      - name: List output
+        run: |
+          ls -la build | head -60
+          find build -maxdepth 2 \( -name '.rockbox' -o -name 'rockbox*' \) | head -40
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: rockbox-shanlingm1
+          path: |
+            build/rockbox*
+            build/.rockbox
+          if-no-files-found: warn
