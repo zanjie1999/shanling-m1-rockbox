@@ -24,12 +24,23 @@ jobs:
           cd rockbox
           git apply ../patches/0001-add-shanlingm1-target.patch
 
-      - name: Cache cross toolchain
+      - name: Skip bluetooth dependencies in rockboxdev.sh
+        run: |
+          python3 - <<'PYEOF'
+          p = 'rockbox/tools/rockboxdev.sh'
+          s = open(p).read()
+          i = s.index('### Everything below here is needed only for bluetooth support')
+          j = s.index(';;', i)
+          s = s[:i] + s[j:]
+          open(p, 'w').write(s)
+          PYEOF
+
+      - name: Restore cross toolchain cache
         id: cache-tc
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: ~/tc
-          key: mipsel-rockbox-linux-gnu-v1
+          key: mipsel-rockbox-linux-gnu-v2
 
       - name: Build cross toolchain (mipsel-rockbox-linux-gnu)
         if: steps.cache-tc.outputs.cache-hit != 'true'
@@ -41,6 +52,13 @@ jobs:
           cd rockbox/tools
           RBDEV_PREFIX="$HOME/tc" RBDEV_TARGET=y ./rockboxdev.sh
           ls -l "$HOME/tc/bin"
+
+      - name: Save cross toolchain cache
+        if: steps.cache-tc.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/tc
+          key: mipsel-rockbox-linux-gnu-v2
 
       - name: Configure
         run: |
