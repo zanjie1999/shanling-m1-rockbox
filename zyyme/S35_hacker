@@ -1,0 +1,41 @@
+#!/bin/sh
+#
+# Start system hacker
+#
+
+KEY_CODE="163"
+SYS_HACKER="/usr/bin/shacker"
+MMC_DEV="/dev/mmcblk0p1"
+[ -b ${MMC_DEV} ] || MMC_DEV="/dev/mmcblk0"
+MOUNT_DIR="/mnt/sd_0"
+STARTUP="/mnt/sd_0/zyyme/start.sh"
+
+case "$1" in
+  start)
+	echo "Starting $0 : begin "
+
+    if [ -f "${SYS_HACKER}" ]
+    then
+	    ${SYS_HACKER} ${KEY_CODE}
+	    if [ "$?" == "0" ]; then
+            [ -d ${MOUNT_DIR} ] || ( mkdir ${MOUNT_DIR} )
+            [ -b ${MMC_DEV} ] && ( mount ${MMC_DEV} ${MOUNT_DIR} )
+            [ -x ${STARTUP} ] && ( ${STARTUP} )
+            [ -b ${MMC_DEV} ] && ( umount ${MOUNT_DIR} )
+        fi
+    fi
+
+	echo "Starting $0 : end "
+	;;
+  stop)
+	echo -n "Stopping $0 : "
+	echo "OK"
+	;;
+  restart|reload)
+	;;
+  *)
+	echo "Usage: $0 {start|stop|restart}"
+	exit 1
+esac
+
+exit $?
