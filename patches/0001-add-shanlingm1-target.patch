@@ -18,22 +18,37 @@ diff --git a/firmware/export/config.h b/firmware/export/config.h
  #elif defined(FIIO_M3K)
  #include "config/fiiom3k.h"
  #elif defined(RBVP_MIPS)
+diff --git a/firmware/export/audiohw.h b/firmware/export/audiohw.h
+--- a/firmware/export/audiohw.h
++++ b/firmware/export/audiohw.h
+@@ -245,6 +245,8 @@
+ #include "erosqlinux_codec.h"
+ #elif defined(HAVE_ECHOPLAYER_CODEC)
+ #include "echoplayer_codec.h"
++#elif defined(HAVE_SHANLING_M1_CODEC)
++#include "shanlingm1_codec.h"
+ #elif defined(HAVE_HIBY_LINUX_CODEC)
+ #include "hibylinux_codec.h"
+ #elif defined(HAVE_TEAKLITE_CODEC)
 diff --git a/firmware/SOURCES b/firmware/SOURCES
 --- a/firmware/SOURCES
 +++ b/firmware/SOURCES
-@@ -227,6 +227,12 @@
+@@ -226,6 +226,15 @@
+ target/hosted/xduoo/powermgmt-xduoo.c
  #if !defined(BOOTLOADER)
  target/hosted/xduoo/xduoolinux_codec.c
- #endif
++#endif
 +#endif
 +
 +#if defined(SHANLING_M1) && !defined(SIMULATOR)
 +target/hosted/shanlingm1/button-shanlingm1.c
 +target/hosted/shanlingm1/debug-shanlingm1.c
 +target/hosted/shanlingm1/powermgmt-shanlingm1.c
++#if !defined(BOOTLOADER)
++target/hosted/shanlingm1/codec-shanlingm1.c
+ #endif
  #endif
  
- #if defined(HIBY_LINUX) && !defined(SIMULATOR)
 diff --git a/apps/SOURCES b/apps/SOURCES
 --- a/apps/SOURCES
 +++ b/apps/SOURCES

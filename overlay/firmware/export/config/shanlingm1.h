@@ -30,6 +30,9 @@
 /* We don't have hardware controls */
 #define HAVE_SW_TONE_CONTROLS
 
+/* Use the Shanling M1 AK4452 ALSA codec driver */
+#define HAVE_SHANLING_M1_CODEC
+
 /* HW codec is flexible */
 #define HW_SAMPR_CAPS SAMPR_CAP_ALL_192
 
