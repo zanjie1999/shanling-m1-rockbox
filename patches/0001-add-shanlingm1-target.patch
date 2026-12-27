@@ -30,6 +30,18 @@ diff --git a/firmware/export/audiohw.h b/firmware/export/audiohw.h
  #elif defined(HAVE_HIBY_LINUX_CODEC)
  #include "hibylinux_codec.h"
  #elif defined(HAVE_TEAKLITE_CODEC)
+diff --git a/apps/features.txt b/apps/features.txt
+--- a/apps/features.txt
++++ b/apps/features.txt
+@@ -193,7 +193,7 @@
+ #endif
+ 
+ /* This should be AUDIOHW_HAVE_FILTER_ROLL_OFF but that is only defined later */
+-#if defined(DX50) || defined(HAVE_DF1704_CODEC) || defined(HAVE_PCM1792_CODEC) || defined(HAVE_CS4398) || defined(HAVE_WM8740) || defined(HAVE_ES9018)|| defined(HAVE_EROS_QN_CODEC) || defined(HAVE_XDUOO_LINUX_CODEC) || defined(HAVE_AK4376) || defined(HAVE_ES9218) || defined(HAVE_SURFANS_LINUX_CODEC) || defined(HAVE_HIBY_LINUX_CODEC)
++#if defined(DX50) || defined(HAVE_DF1704_CODEC) || defined(HAVE_PCM1792_CODEC) || defined(HAVE_CS4398) || defined(HAVE_WM8740) || defined(HAVE_ES9018)|| defined(HAVE_EROS_QN_CODEC) || defined(HAVE_XDUOO_LINUX_CODEC) || defined(HAVE_AK4376) || defined(HAVE_ES9218) || defined(HAVE_SURFANS_LINUX_CODEC) || defined(HAVE_HIBY_LINUX_CODEC) || defined(HAVE_SHANLING_M1_CODEC)
+ filter_roll_off
+ #endif
+ 
 diff --git a/firmware/SOURCES b/firmware/SOURCES
 --- a/firmware/SOURCES
 +++ b/firmware/SOURCES
