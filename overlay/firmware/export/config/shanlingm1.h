@@ -16,6 +16,9 @@
 /* define this if you have access to the quickscreen */
 #define HAVE_QUICKSCREEN
 
+/* define this if volume can be adjusted in lists */
+#define HAVE_VOLUME_IN_LIST
+
 /* KeyPad configuration for plugins */
 #define CONFIG_KEYPAD XDUOO_X3II_PAD
 
