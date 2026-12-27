@@ -17,10 +17,7 @@
 #define HAVE_QUICKSCREEN
 
 /* KeyPad configuration for plugins */
-#define CONFIG_KEYPAD SHANLING_M1_PAD
-
-/* the M1 has a mechanical scroll wheel (sa-ring-keys: KEY_LEFT/KEY_RIGHT) */
-#define HAVE_SCROLLWHEEL
+#define CONFIG_KEYPAD XDUOO_X3II_PAD
 
 #define CONFIG_BATTERY_MEASURE VOLTAGE_MEASURE
 

@@ -24,13 +24,16 @@
  *   sa-ring-keys (event0): KEY_RIGHT(106) = wheel up, KEY_LEFT(105) = wheel down
  *   gpio-keys    (event1): 158 KEY_BACK, 165 KEY_PREVIOUSSONG, 163 KEY_NEXTSONG,
  *                          164 KEY_PLAYPAUSE, 116 KEY_POWER
+ *
+ * The M1 maps onto the XDUOO_X3II_PAD keymap: wheel = volume up/down,
+ * PREV/NEXT = list navigation / track skip, PLAY = select, HOME = back.
  */
 int button_map(int keycode)
 {
     switch(keycode)
     {
         case KEY_BACK:
-            return BUTTON_BACK;
+            return BUTTON_HOME;
 
         case KEY_PREVIOUSSONG:
             return BUTTON_PREV;
@@ -45,10 +48,10 @@ int button_map(int keycode)
             return BUTTON_POWER;
 
         case KEY_RIGHT: /* wheel up */
-            return BUTTON_SCROLL_BACK;
+            return BUTTON_VOL_UP;
 
         case KEY_LEFT:  /* wheel down */
-            return BUTTON_SCROLL_FWD;
+            return BUTTON_VOL_DOWN;
 
         default:
             return 0;
