@@ -65,7 +65,7 @@ jobs:
           export PATH="$HOME/tc/bin:$PATH"
           mkdir build
           cd build
-          printf '\n\n\n\n\n\n' | ../rockbox/tools/configure --target=shanlingm1 --ram=8 --type=a
+          printf '\n\n\n\n\n\n' | ../rockbox/tools/configure --target=shanlingm1 --ram=8 --type=al
 
       - name: Build
         run: |

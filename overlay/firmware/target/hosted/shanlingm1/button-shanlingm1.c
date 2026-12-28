@@ -46,11 +46,11 @@ int button_map(int keycode)
         case KEY_POWER:
             return BUTTON_POWER;
 
-        case KEY_RIGHT: /* wheel up */
-            return BUTTON_LEFT;
+        case KEY_RIGHT: /* wheel up / left */
+            return BUTTON_SCROLL_FWD;
 
-        case KEY_LEFT:  /* wheel down */
-            return BUTTON_RIGHT;
+        case KEY_LEFT:  /* wheel down / right */
+            return BUTTON_SCROLL_BACK;
 
         default:
             return 0;

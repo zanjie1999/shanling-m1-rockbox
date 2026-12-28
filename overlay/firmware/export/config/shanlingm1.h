@@ -22,6 +22,9 @@
 /* define this if volume can be adjusted in lists */
 #define HAVE_VOLUME_IN_LIST
 
+/* scroll wheel sends instant press+release pairs */
+#define HAVE_SCROLLWHEEL
+
 /* KeyPad configuration for plugins */
 #define CONFIG_KEYPAD FIIO_M3K_PAD
 

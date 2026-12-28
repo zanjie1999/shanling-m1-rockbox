@@ -19,11 +19,12 @@
 /* Button Code Definitions for the Shanling M1 target
  *
  * Buttons:
- *   BUTTON_UP/DOWN   = Prev-track / Next-track keys
- *   BUTTON_LEFT/RIGHT= scroll wheel up / down
- *   BUTTON_SELECT    = scroll wheel press
- *   BUTTON_BACK      = Back key
- *   BUTTON_POWER     = Power key
+ *   BUTTON_UP/DOWN     = Prev-track / Next-track keys
+ *   BUTTON_SCROLL_FWD  = scroll wheel up / left  (KEY_RIGHT 106)
+ *   BUTTON_SCROLL_BACK = scroll wheel down / right (KEY_LEFT 105)
+ *   BUTTON_SELECT      = scroll wheel press
+ *   BUTTON_BACK        = Back key
+ *   BUTTON_POWER       = Power key
  */
 
 #include "config.h"
@@ -32,40 +33,36 @@
 #include "settings.h"
 
 static const struct button_mapping button_context_standard[] = {
-    { ACTION_STD_PREV,        BUTTON_LEFT,                      BUTTON_NONE },
-    { ACTION_STD_PREVREPEAT,  BUTTON_LEFT|BUTTON_REPEAT,        BUTTON_NONE },
-    { ACTION_STD_NEXT,        BUTTON_RIGHT,                     BUTTON_NONE },
-    { ACTION_STD_NEXTREPEAT,  BUTTON_RIGHT|BUTTON_REPEAT,       BUTTON_NONE },
-    { ACTION_STD_PREV,        BUTTON_UP,                        BUTTON_NONE },
-    { ACTION_STD_PREVREPEAT,  BUTTON_UP|BUTTON_REPEAT,          BUTTON_NONE },
-    { ACTION_STD_NEXT,        BUTTON_DOWN,                      BUTTON_NONE },
-    { ACTION_STD_NEXTREPEAT,  BUTTON_DOWN|BUTTON_REPEAT,        BUTTON_NONE },
-    { ACTION_STD_CONTEXT,     BUTTON_SELECT|BUTTON_REPEAT,      BUTTON_SELECT },
-    { ACTION_STD_CANCEL,      BUTTON_BACK|BUTTON_REL,           BUTTON_BACK },
-    { ACTION_STD_OK,          BUTTON_SELECT|BUTTON_REL,         BUTTON_SELECT },
-    { ACTION_STD_MENU,        BUTTON_BACK|BUTTON_REPEAT,        BUTTON_BACK },
-    { ACTION_STD_KEYLOCK,     BUTTON_POWER,                     BUTTON_NONE },
+    { ACTION_STD_PREV,        BUTTON_SCROLL_FWD,                 BUTTON_NONE },
+    { ACTION_STD_NEXT,        BUTTON_SCROLL_BACK,                BUTTON_NONE },
+    { ACTION_STD_PREV,        BUTTON_UP,                         BUTTON_NONE },
+    { ACTION_STD_PREVREPEAT,  BUTTON_UP|BUTTON_REPEAT,           BUTTON_NONE },
+    { ACTION_STD_NEXT,        BUTTON_DOWN,                       BUTTON_NONE },
+    { ACTION_STD_NEXTREPEAT,  BUTTON_DOWN|BUTTON_REPEAT,         BUTTON_NONE },
+    { ACTION_STD_CONTEXT,     BUTTON_SELECT|BUTTON_REPEAT,       BUTTON_SELECT },
+    { ACTION_STD_CANCEL,      BUTTON_BACK|BUTTON_REL,            BUTTON_BACK },
+    { ACTION_STD_OK,          BUTTON_SELECT|BUTTON_REL,          BUTTON_SELECT },
+    { ACTION_STD_MENU,        BUTTON_BACK|BUTTON_REPEAT,         BUTTON_BACK },
+    { ACTION_STD_KEYLOCK,     BUTTON_POWER,                      BUTTON_NONE },
 
     LAST_ITEM_IN_LIST
 }; /* button_context_standard */
 
 static const struct button_mapping button_context_wps[] = {
-    { ACTION_WPS_PLAY,        BUTTON_SELECT|BUTTON_REL,         BUTTON_SELECT },
-    { ACTION_WPS_STOP,        BUTTON_SELECT|BUTTON_REPEAT,      BUTTON_SELECT },
-    { ACTION_WPS_SKIPPREV,    BUTTON_UP|BUTTON_REL,             BUTTON_UP },
-    { ACTION_WPS_SEEKBACK,    BUTTON_UP|BUTTON_REPEAT,          BUTTON_NONE },
-    { ACTION_WPS_STOPSEEK,    BUTTON_UP|BUTTON_REL,             BUTTON_UP|BUTTON_REPEAT },
-    { ACTION_WPS_SKIPNEXT,    BUTTON_DOWN|BUTTON_REL,           BUTTON_DOWN },
-    { ACTION_WPS_SEEKFWD,     BUTTON_DOWN|BUTTON_REPEAT,        BUTTON_NONE },
-    { ACTION_WPS_STOPSEEK,    BUTTON_DOWN|BUTTON_REL,           BUTTON_DOWN|BUTTON_REPEAT },
+    { ACTION_WPS_PLAY,        BUTTON_SELECT|BUTTON_REL,          BUTTON_SELECT },
+    { ACTION_WPS_STOP,        BUTTON_SELECT|BUTTON_REPEAT,       BUTTON_SELECT },
+    { ACTION_WPS_SKIPPREV,    BUTTON_UP|BUTTON_REL,              BUTTON_UP },
+    { ACTION_WPS_SEEKBACK,    BUTTON_UP|BUTTON_REPEAT,           BUTTON_NONE },
+    { ACTION_WPS_STOPSEEK,    BUTTON_UP|BUTTON_REL,              BUTTON_UP|BUTTON_REPEAT },
+    { ACTION_WPS_SKIPNEXT,    BUTTON_DOWN|BUTTON_REL,            BUTTON_DOWN },
+    { ACTION_WPS_SEEKFWD,     BUTTON_DOWN|BUTTON_REPEAT,         BUTTON_NONE },
+    { ACTION_WPS_STOPSEEK,    BUTTON_DOWN|BUTTON_REL,            BUTTON_DOWN|BUTTON_REPEAT },
     /* stock firmware: scrolling down raises the volume */
-    { ACTION_WPS_VOLUP,       BUTTON_RIGHT,                     BUTTON_NONE },
-    { ACTION_WPS_VOLUP,       BUTTON_RIGHT|BUTTON_REPEAT,       BUTTON_NONE },
-    { ACTION_WPS_VOLDOWN,     BUTTON_LEFT,                      BUTTON_NONE },
-    { ACTION_WPS_VOLDOWN,     BUTTON_LEFT|BUTTON_REPEAT,        BUTTON_NONE },
-    { ACTION_WPS_BROWSE,      BUTTON_BACK|BUTTON_REL,           BUTTON_BACK },
-    { ACTION_WPS_CONTEXT,     BUTTON_BACK|BUTTON_REPEAT,        BUTTON_BACK },
-    { ACTION_STD_KEYLOCK,     BUTTON_POWER,                     BUTTON_NONE },
+    { ACTION_WPS_VOLUP,       BUTTON_SCROLL_BACK,                BUTTON_NONE },
+    { ACTION_WPS_VOLDOWN,     BUTTON_SCROLL_FWD,                 BUTTON_NONE },
+    { ACTION_WPS_BROWSE,      BUTTON_BACK|BUTTON_REL,            BUTTON_BACK },
+    { ACTION_WPS_CONTEXT,     BUTTON_BACK|BUTTON_REPEAT,         BUTTON_BACK },
+    { ACTION_STD_KEYLOCK,     BUTTON_POWER,                      BUTTON_NONE },
 
     LAST_ITEM_IN_LIST
 }; /* button_context_wps */
@@ -76,96 +73,86 @@ static const struct button_mapping button_context_list[] = {
 
 /** Bookmark Screen **/
 static const struct button_mapping button_context_bmark[] = {
-    { ACTION_BMS_DELETE,      BUTTON_SELECT|BUTTON_REPEAT,      BUTTON_SELECT },
+    { ACTION_BMS_DELETE,      BUTTON_SELECT|BUTTON_REPEAT,       BUTTON_SELECT },
 
     LAST_ITEM_IN_LIST__NEXTLIST(CONTEXT_LIST)
 }; /* button_context_bmark */
 
 /** Keyboard **/
 static const struct button_mapping button_context_keyboard[] = {
-    { ACTION_KBD_LEFT,        BUTTON_LEFT,                      BUTTON_NONE },
-    { ACTION_KBD_LEFT,        BUTTON_LEFT|BUTTON_REPEAT,        BUTTON_NONE },
-    { ACTION_KBD_RIGHT,       BUTTON_RIGHT,                     BUTTON_NONE },
-    { ACTION_KBD_RIGHT,       BUTTON_RIGHT|BUTTON_REPEAT,       BUTTON_NONE },
-    { ACTION_KBD_UP,          BUTTON_UP,                        BUTTON_NONE },
-    { ACTION_KBD_UP,          BUTTON_UP|BUTTON_REPEAT,          BUTTON_NONE },
-    { ACTION_KBD_DOWN,        BUTTON_DOWN,                      BUTTON_NONE },
-    { ACTION_KBD_DOWN,        BUTTON_DOWN|BUTTON_REPEAT,        BUTTON_NONE },
-    { ACTION_KBD_BACKSPACE,   BUTTON_BACK,                      BUTTON_NONE },
-    { ACTION_KBD_BACKSPACE,   BUTTON_BACK|BUTTON_REPEAT,        BUTTON_NONE },
-    { ACTION_KBD_SELECT,      BUTTON_SELECT|BUTTON_REL,         BUTTON_SELECT },
-    { ACTION_KBD_DONE,        BUTTON_SELECT|BUTTON_REPEAT,      BUTTON_SELECT },
-    { ACTION_KBD_ABORT,       BUTTON_POWER|BUTTON_REL,          BUTTON_POWER },
+    { ACTION_KBD_LEFT,        BUTTON_SCROLL_FWD,                 BUTTON_NONE },
+    { ACTION_KBD_RIGHT,       BUTTON_SCROLL_BACK,                BUTTON_NONE },
+    { ACTION_KBD_UP,          BUTTON_UP,                         BUTTON_NONE },
+    { ACTION_KBD_UP,          BUTTON_UP|BUTTON_REPEAT,           BUTTON_NONE },
+    { ACTION_KBD_DOWN,        BUTTON_DOWN,                       BUTTON_NONE },
+    { ACTION_KBD_DOWN,        BUTTON_DOWN|BUTTON_REPEAT,         BUTTON_NONE },
+    { ACTION_KBD_BACKSPACE,   BUTTON_BACK,                       BUTTON_NONE },
+    { ACTION_KBD_BACKSPACE,   BUTTON_BACK|BUTTON_REPEAT,         BUTTON_NONE },
+    { ACTION_KBD_SELECT,      BUTTON_SELECT|BUTTON_REL,          BUTTON_SELECT },
+    { ACTION_KBD_DONE,        BUTTON_SELECT|BUTTON_REPEAT,       BUTTON_SELECT },
+    { ACTION_KBD_ABORT,       BUTTON_POWER|BUTTON_REL,           BUTTON_POWER },
 
     LAST_ITEM_IN_LIST
 }; /* button_context_keyboard */
 
 /** Pitchscreen **/
 static const struct button_mapping button_context_pitchscreen[] = {
-    { ACTION_PS_INC_SMALL,    BUTTON_UP,                        BUTTON_NONE },
-    { ACTION_PS_INC_BIG,      BUTTON_UP|BUTTON_REPEAT,          BUTTON_NONE },
-    { ACTION_PS_DEC_SMALL,    BUTTON_DOWN,                      BUTTON_NONE },
-    { ACTION_PS_DEC_BIG,      BUTTON_DOWN|BUTTON_REPEAT,        BUTTON_NONE },
-    { ACTION_PS_NUDGE_LEFT,   BUTTON_LEFT,                      BUTTON_NONE },
-    { ACTION_PS_NUDGE_LEFTOFF, BUTTON_LEFT|BUTTON_REL,          BUTTON_NONE },
-    { ACTION_PS_NUDGE_RIGHT,  BUTTON_RIGHT,                     BUTTON_NONE },
-    { ACTION_PS_NUDGE_RIGHTOFF, BUTTON_RIGHT|BUTTON_REL,        BUTTON_NONE },
-    { ACTION_PS_TOGGLE_MODE,  BUTTON_SELECT|BUTTON_REL,         BUTTON_NONE },
-    { ACTION_PS_EXIT,         BUTTON_BACK|BUTTON_REL,           BUTTON_BACK },
+    { ACTION_PS_INC_SMALL,    BUTTON_UP,                         BUTTON_NONE },
+    { ACTION_PS_INC_BIG,      BUTTON_UP|BUTTON_REPEAT,           BUTTON_NONE },
+    { ACTION_PS_DEC_SMALL,    BUTTON_DOWN,                       BUTTON_NONE },
+    { ACTION_PS_DEC_BIG,      BUTTON_DOWN|BUTTON_REPEAT,         BUTTON_NONE },
+    { ACTION_PS_NUDGE_LEFT,   BUTTON_SCROLL_FWD,                 BUTTON_NONE },
+    { ACTION_PS_NUDGE_RIGHT,  BUTTON_SCROLL_BACK,                BUTTON_NONE },
+    { ACTION_PS_TOGGLE_MODE,  BUTTON_SELECT|BUTTON_REL,          BUTTON_NONE },
+    { ACTION_PS_EXIT,         BUTTON_BACK|BUTTON_REL,            BUTTON_BACK },
 
     LAST_ITEM_IN_LIST__NEXTLIST(CONTEXT_STD)
 }; /* button_context_pitchscreen */
 
 /** Quickscreen **/
 static const struct button_mapping button_context_quickscreen[] = {
-    { ACTION_QS_TOP,          BUTTON_UP,                        BUTTON_NONE },
-    { ACTION_QS_TOP,          BUTTON_UP|BUTTON_REPEAT,          BUTTON_NONE },
-    { ACTION_QS_DOWN,         BUTTON_DOWN,                      BUTTON_NONE },
-    { ACTION_QS_DOWN,         BUTTON_DOWN|BUTTON_REPEAT,        BUTTON_NONE },
-    { ACTION_QS_LEFT,         BUTTON_LEFT,                      BUTTON_NONE },
-    { ACTION_QS_LEFT,         BUTTON_LEFT|BUTTON_REPEAT,        BUTTON_NONE },
-    { ACTION_QS_RIGHT,        BUTTON_RIGHT,                     BUTTON_NONE },
-    { ACTION_QS_RIGHT,        BUTTON_RIGHT|BUTTON_REPEAT,       BUTTON_NONE },
-    { ACTION_STD_CANCEL,      BUTTON_BACK|BUTTON_REL,           BUTTON_BACK },
+    { ACTION_QS_TOP,          BUTTON_UP,                         BUTTON_NONE },
+    { ACTION_QS_TOP,          BUTTON_UP|BUTTON_REPEAT,           BUTTON_NONE },
+    { ACTION_QS_DOWN,         BUTTON_DOWN,                       BUTTON_NONE },
+    { ACTION_QS_DOWN,         BUTTON_DOWN|BUTTON_REPEAT,         BUTTON_NONE },
+    { ACTION_QS_LEFT,         BUTTON_SCROLL_FWD,                 BUTTON_NONE },
+    { ACTION_QS_RIGHT,        BUTTON_SCROLL_BACK,                BUTTON_NONE },
+    { ACTION_STD_CANCEL,      BUTTON_BACK|BUTTON_REL,            BUTTON_BACK },
 
     LAST_ITEM_IN_LIST__NEXTLIST(CONTEXT_STD)
 }; /* button_context_quickscreen */
 
 /** Settings - General Mappings **/
 static const struct button_mapping button_context_settings[] = {
-    { ACTION_STD_PREV,        BUTTON_LEFT,                      BUTTON_NONE },
-    { ACTION_STD_PREVREPEAT,  BUTTON_LEFT|BUTTON_REPEAT,        BUTTON_NONE },
-    { ACTION_STD_NEXT,        BUTTON_RIGHT,                     BUTTON_NONE },
-    { ACTION_STD_NEXTREPEAT,  BUTTON_RIGHT|BUTTON_REPEAT,       BUTTON_NONE },
-    { ACTION_SETTINGS_INC,    BUTTON_UP,                        BUTTON_NONE },
-    { ACTION_SETTINGS_INCREPEAT, BUTTON_UP|BUTTON_REPEAT,       BUTTON_NONE },
-    { ACTION_SETTINGS_DEC,    BUTTON_DOWN,                      BUTTON_NONE },
-    { ACTION_SETTINGS_DECREPEAT, BUTTON_DOWN|BUTTON_REPEAT,     BUTTON_NONE },
-    { ACTION_STD_OK,          BUTTON_SELECT|BUTTON_REL,         BUTTON_SELECT },
-    { ACTION_STD_CANCEL,      BUTTON_BACK|BUTTON_REL,           BUTTON_BACK },
+    { ACTION_STD_PREV,        BUTTON_SCROLL_FWD,                 BUTTON_NONE },
+    { ACTION_STD_NEXT,        BUTTON_SCROLL_BACK,                BUTTON_NONE },
+    { ACTION_SETTINGS_INC,    BUTTON_UP,                         BUTTON_NONE },
+    { ACTION_SETTINGS_INCREPEAT, BUTTON_UP|BUTTON_REPEAT,        BUTTON_NONE },
+    { ACTION_SETTINGS_DEC,    BUTTON_DOWN,                       BUTTON_NONE },
+    { ACTION_SETTINGS_DECREPEAT, BUTTON_DOWN|BUTTON_REPEAT,      BUTTON_NONE },
+    { ACTION_STD_OK,          BUTTON_SELECT|BUTTON_REL,          BUTTON_SELECT },
+    { ACTION_STD_CANCEL,      BUTTON_BACK|BUTTON_REL,            BUTTON_BACK },
 
     LAST_ITEM_IN_LIST__NEXTLIST(CONTEXT_STD)
 }; /* button_context_settings */
 
 static const struct button_mapping button_context_settings_vol_is_inc[] = {
-    { ACTION_SETTINGS_INC,    BUTTON_LEFT,                      BUTTON_NONE },
-    { ACTION_SETTINGS_INCREPEAT, BUTTON_LEFT|BUTTON_REPEAT,     BUTTON_NONE },
-    { ACTION_SETTINGS_DEC,    BUTTON_RIGHT,                     BUTTON_NONE },
-    { ACTION_SETTINGS_DECREPEAT, BUTTON_RIGHT|BUTTON_REPEAT,    BUTTON_NONE },
+    { ACTION_SETTINGS_INC,    BUTTON_SCROLL_BACK,                BUTTON_NONE },
+    { ACTION_SETTINGS_DEC,    BUTTON_SCROLL_FWD,                 BUTTON_NONE },
 
     LAST_ITEM_IN_LIST__NEXTLIST(CONTEXT_STD)
 }; /* button_context_settings_vol_is_inc */
 
 /** Tree **/
 static const struct button_mapping button_context_tree[] = {
-    { ACTION_TREE_STOP,       BUTTON_POWER|BUTTON_REL,          BUTTON_POWER },
+    { ACTION_TREE_STOP,       BUTTON_POWER|BUTTON_REL,           BUTTON_POWER },
 
     LAST_ITEM_IN_LIST__NEXTLIST(CONTEXT_LIST)
 }; /* button_context_tree */
 
 /** Yes/No Screen **/
 static const struct button_mapping button_context_yesnoscreen[] = {
-    { ACTION_YESNO_ACCEPT,    BUTTON_SELECT,                    BUTTON_NONE },
+    { ACTION_YESNO_ACCEPT,    BUTTON_SELECT,                     BUTTON_NONE },
 
     LAST_ITEM_IN_LIST__NEXTLIST(CONTEXT_STD)
 }; /* button_context_yesnoscreen */
